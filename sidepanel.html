@@ -1,0 +1,273 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="UTF-8">
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+    
+    body {
+      margin: 0;
+      padding: 0;
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      background: #f5f5f5;
+      height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+    
+    .header {
+      background: #0066cc;
+      color: white;
+      padding: 16px;
+      box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+    }
+    
+    .header h1 {
+      margin: 0;
+      font-size: 18px;
+      font-weight: 600;
+    }
+    
+    .header p {
+      margin: 4px 0 0 0;
+      font-size: 12px;
+      opacity: 0.9;
+    }
+    
+    .content {
+      flex: 1;
+      overflow-y: auto;
+      padding: 16px;
+    }
+    
+    .empty-state {
+      text-align: center;
+      padding: 48px 24px;
+      color: #666;
+    }
+    
+    .empty-state-icon {
+      font-size: 48px;
+      margin-bottom: 16px;
+    }
+    
+    .empty-state h2 {
+      font-size: 18px;
+      margin: 0 0 8px 0;
+      color: #333;
+    }
+    
+    .empty-state p {
+      margin: 0;
+      font-size: 14px;
+      line-height: 1.5;
+    }
+    
+    .analysis-card {
+      background: white;
+      border-radius: 8px;
+      padding: 20px;
+      margin-bottom: 16px;
+      box-shadow: 0 1px 3px rgba(0,0,0,0.1);
+    }
+    
+    .analysis-meta {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 16px;
+      padding-bottom: 12px;
+      border-bottom: 1px solid #eee;
+    }
+    
+    .analysis-title {
+      font-size: 14px;
+      font-weight: 600;
+      color: #333;
+      margin: 0;
+      flex: 1;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+    
+    .analysis-time {
+      font-size: 12px;
+      color: #999;
+      margin-left: 12px;
+    }
+    
+    .analysis-content {
+      font-size: 14px;
+      line-height: 1.6;
+      color: #333;
+    }
+    
+    .analysis-content h1,
+    .analysis-content h2,
+    .analysis-content h3 {
+      margin-top: 20px;
+      margin-bottom: 8px;
+      color: #1a1a1a;
+    }
+    
+    .analysis-content h1 {
+      font-size: 18px;
+    }
+    
+    .analysis-content h2 {
+      font-size: 16px;
+    }
+    
+    .analysis-content h3 {
+      font-size: 14px;
+      font-weight: 600;
+    }
+    
+    .analysis-content ul,
+    .analysis-content ol {
+      padding-left: 24px;
+      margin: 8px 0;
+    }
+    
+    .analysis-content li {
+      margin: 4px 0;
+    }
+    
+    .analysis-content p {
+      margin: 8px 0;
+    }
+    
+    .analysis-content strong {
+      color: #1a1a1a;
+    }
+    
+    .screenshot-preview {
+      width: 100%;
+      border-radius: 4px;
+      margin-top: 12px;
+      cursor: pointer;
+      border: 1px solid #ddd;
+    }
+    
+    .screenshot-preview:hover {
+      opacity: 0.9;
+    }
+    
+    .actions {
+      display: flex;
+      gap: 8px;
+      margin-top: 16px;
+      padding-top: 16px;
+      border-top: 1px solid #eee;
+    }
+    
+    .btn {
+      flex: 1;
+      padding: 8px 12px;
+      border: 1px solid #ddd;
+      background: white;
+      border-radius: 4px;
+      font-size: 12px;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+    
+    .btn:hover {
+      background: #f5f5f5;
+      border-color: #0066cc;
+    }
+    
+    .btn-primary {
+      background: #0066cc;
+      color: white;
+      border-color: #0066cc;
+    }
+    
+    .btn-primary:hover {
+      background: #0052a3;
+    }
+    
+    .loading {
+      text-align: center;
+      padding: 32px;
+      color: #666;
+    }
+    
+    .spinner {
+      border: 3px solid #f3f3f3;
+      border-top: 3px solid #0066cc;
+      border-radius: 50%;
+      width: 40px;
+      height: 40px;
+      animation: spin 1s linear infinite;
+      margin: 0 auto 16px;
+    }
+    
+    @keyframes spin {
+      0% { transform: rotate(0deg); }
+      100% { transform: rotate(360deg); }
+    }
+    
+    .history-section {
+      margin-top: 24px;
+    }
+    
+    .history-title {
+      font-size: 14px;
+      font-weight: 600;
+      color: #666;
+      margin: 0 0 12px 0;
+      padding: 0 4px;
+    }
+    
+    .history-item {
+      background: white;
+      border-radius: 6px;
+      padding: 12px;
+      margin-bottom: 8px;
+      cursor: pointer;
+      border: 1px solid #e0e0e0;
+      transition: all 0.2s;
+    }
+    
+    .history-item:hover {
+      border-color: #0066cc;
+      box-shadow: 0 2px 4px rgba(0,102,204,0.1);
+    }
+    
+    .history-item-title {
+      font-size: 13px;
+      font-weight: 500;
+      color: #333;
+      margin: 0 0 4px 0;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+    
+    .history-item-time {
+      font-size: 11px;
+      color: #999;
+    }
+  </style>
+</head>
+<body>
+  <div class="header">
+    <h1>📊 Tableau Insights</h1>
+    <p>AI-powered dashboard analysis</p>
+  </div>
+  
+  <div class="content" id="content">
+    <div class="empty-state">
+      <div class="empty-state-icon">🎯</div>
+      <h2>No Analysis Yet</h2>
+      <p>Click "Analyze Current Dashboard" in the extension popup to get AI-powered insights about your Tableau dashboard.</p>
+    </div>
+  </div>
+  
+  <script src="scripts/sidepanel.js"></script>
+</body>
+</html>

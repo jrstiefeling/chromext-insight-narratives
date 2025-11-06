@@ -1,0 +1,285 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="UTF-8">
+  <title>Tableau Insight Assistant - Architecture</title>
+  <style>
+    body {
+      margin: 0;
+      padding: 40px;
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      background: #f5f7fa;
+    }
+    
+    .container {
+      max-width: 1200px;
+      margin: 0 auto;
+      background: white;
+      padding: 40px;
+      border-radius: 12px;
+      box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+    }
+    
+    h1 {
+      color: #1a1a1a;
+      margin-top: 0;
+    }
+    
+    .architecture {
+      margin: 40px 0;
+    }
+    
+    .flow {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin: 20px 0;
+    }
+    
+    .component {
+      flex: 1;
+      padding: 20px;
+      background: #f0f4f8;
+      border-radius: 8px;
+      border: 2px solid #0066cc;
+      text-align: center;
+    }
+    
+    .component h3 {
+      margin: 0 0 8px 0;
+      color: #0066cc;
+      font-size: 16px;
+    }
+    
+    .component p {
+      margin: 0;
+      font-size: 13px;
+      color: #666;
+    }
+    
+    .arrow {
+      font-size: 32px;
+      color: #0066cc;
+      margin: 0 20px;
+    }
+    
+    .user-action {
+      background: #e3f2fd;
+      border-color: #1976d2;
+    }
+    
+    .user-action h3 {
+      color: #1976d2;
+    }
+    
+    .api-call {
+      background: #f3e5f5;
+      border-color: #7b1fa2;
+    }
+    
+    .api-call h3 {
+      color: #7b1fa2;
+    }
+    
+    .result {
+      background: #e8f5e9;
+      border-color: #388e3c;
+    }
+    
+    .result h3 {
+      color: #388e3c;
+    }
+    
+    .features {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 20px;
+      margin: 40px 0;
+    }
+    
+    .feature-card {
+      padding: 20px;
+      background: #f8f9fa;
+      border-radius: 8px;
+      border-left: 4px solid #0066cc;
+    }
+    
+    .feature-card h4 {
+      margin: 0 0 8px 0;
+      color: #1a1a1a;
+    }
+    
+    .feature-card p {
+      margin: 0;
+      font-size: 14px;
+      color: #666;
+      line-height: 1.5;
+    }
+    
+    .tech-stack {
+      background: #263238;
+      color: white;
+      padding: 30px;
+      border-radius: 8px;
+      margin: 40px 0;
+    }
+    
+    .tech-stack h3 {
+      margin-top: 0;
+      color: #64b5f6;
+    }
+    
+    .tech-stack ul {
+      list-style: none;
+      padding: 0;
+      margin: 0;
+    }
+    
+    .tech-stack li {
+      padding: 8px 0;
+      border-bottom: 1px solid #37474f;
+    }
+    
+    .tech-stack li:last-child {
+      border-bottom: none;
+    }
+    
+    .tech-stack code {
+      background: #37474f;
+      padding: 2px 6px;
+      border-radius: 3px;
+      font-size: 13px;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h1>📊 Tableau Insight Assistant - Architecture</h1>
+    
+    <div class="architecture">
+      <h2>How It Works</h2>
+      
+      <div class="flow">
+        <div class="component user-action">
+          <h3>1. User Visits Dashboard</h3>
+          <p>Navigate to any Tableau dashboard in Chrome</p>
+        </div>
+        <div class="arrow">→</div>
+        <div class="component user-action">
+          <h3>2. Click Analyze</h3>
+          <p>Extension captures visible tab screenshot</p>
+        </div>
+      </div>
+      
+      <div class="flow">
+        <div class="component api-call">
+          <h3>3. Send to Claude API</h3>
+          <p>Screenshot + specialized prompt sent to Claude Sonnet 4.5</p>
+        </div>
+        <div class="arrow">→</div>
+        <div class="component api-call">
+          <h3>4. AI Analysis</h3>
+          <p>Vision model analyzes dashboard components and context</p>
+        </div>
+      </div>
+      
+      <div class="flow">
+        <div class="component result">
+          <h3>5. Receive Insights</h3>
+          <p>Comprehensive analysis returned as structured text</p>
+        </div>
+        <div class="arrow">→</div>
+        <div class="component result">
+          <h3>6. Display Results</h3>
+          <p>Side panel shows formatted analysis with actions</p>
+        </div>
+      </div>
+    </div>
+    
+    <h2>Key Features</h2>
+    <div class="features">
+      <div class="feature-card">
+        <h4>🎯 Pre-Sales Focused</h4>
+        <p>Generates demo talking points and anticipates customer questions for better sales conversations</p>
+      </div>
+      
+      <div class="feature-card">
+        <h4>🔍 Technical Deep Dive</h4>
+        <p>Identifies Tableau features, calculations, and data structures used in the dashboard</p>
+      </div>
+      
+      <div class="feature-card">
+        <h4>💡 Actionable Insights</h4>
+        <p>Provides specific recommendations for improvements and best practices</p>
+      </div>
+      
+      <div class="feature-card">
+        <h4>📝 Export & Share</h4>
+        <p>Copy to clipboard or export as markdown for documentation and follow-ups</p>
+      </div>
+      
+      <div class="feature-card">
+        <h4>🕒 History Tracking</h4>
+        <p>Keeps your last 10 analyses for quick reference and comparison</p>
+      </div>
+      
+      <div class="feature-card">
+        <h4>🔒 Privacy First</h4>
+        <p>All data stored locally, API key never leaves your browser</p>
+      </div>
+    </div>
+    
+    <div class="tech-stack">
+      <h3>Tech Stack</h3>
+      <ul>
+        <li><strong>Framework:</strong> <code>Chrome Extension Manifest V3</code></li>
+        <li><strong>AI Model:</strong> <code>Claude Sonnet 4.5 (claude-sonnet-4-5-20250929)</code></li>
+        <li><strong>Vision API:</strong> <code>Anthropic Messages API with image support</code></li>
+        <li><strong>Screenshot Capture:</strong> <code>chrome.tabs.captureVisibleTab</code></li>
+        <li><strong>Storage:</strong> <code>chrome.storage.local</code></li>
+        <li><strong>UI:</strong> <code>Vanilla JavaScript + CSS</code></li>
+        <li><strong>Side Panel:</strong> <code>Chrome Side Panel API</code></li>
+      </ul>
+    </div>
+    
+    <h2>Data Flow</h2>
+    <div class="feature-card">
+      <h4>Privacy & Security</h4>
+      <p>
+        <strong>Your Browser</strong> → Screenshot captured locally<br>
+        <strong>↓</strong><br>
+        <strong>Anthropic API</strong> → Image + prompt sent via HTTPS<br>
+        <strong>↓</strong><br>
+        <strong>Claude Analysis</strong> → AI processes and returns insights<br>
+        <strong>↓</strong><br>
+        <strong>Your Browser</strong> → Results stored locally, displayed in side panel<br>
+        <br>
+        <em>No third-party tracking, no external servers, no data sharing</em>
+      </p>
+    </div>
+    
+    <h2>Use Cases</h2>
+    <div class="features">
+      <div class="feature-card">
+        <h4>Pre-Sales Discovery</h4>
+        <p>Analyze customer dashboards before meetings to prepare technical questions and identify opportunities</p>
+      </div>
+      
+      <div class="feature-card">
+        <h4>Demo Preparation</h4>
+        <p>Get talking points and anticipate questions for more confident product demonstrations</p>
+      </div>
+      
+      <div class="feature-card">
+        <h4>POC Planning</h4>
+        <p>Identify technical complexity and estimate effort for similar implementations</p>
+      </div>
+      
+      <div class="feature-card">
+        <h4>Learning & Training</h4>
+        <p>Study best practices and design patterns from example dashboards</p>
+      </div>
+    </div>
+  </div>
+</body>
+</html>
