@@ -38,37 +38,6 @@ Built with Claude's vision capabilities to analyze what's on screen and provide 
 - [ ] Paste your Anthropic API key in the input field
 - [ ] Verify it saves (you should see "API key saved")
 
-## ✅ Test Installation
-
-### Basic Test
-- [ ] Navigate to https://public.tableau.com/
-- [ ] Open any dashboard
-- [ ] Click the extension icon
-- [ ] Click "Analyze Current Dashboard"
-- [ ] Wait for analysis to complete (~5-10 seconds)
-- [ ] Side panel opens with insights
-
-### Feature Test
-- [ ] Analysis displays properly
-- [ ] Screenshot preview is visible
-- [ ] Copy to clipboard works
-- [ ] Export to markdown works
-- [ ] History section appears (after 2nd analysis)
-
-## ✅ Verify Functionality
-
-### Permissions Check
-- [ ] Extension has "activeTab" permission
-- [ ] Extension has "storage" permission
-- [ ] Extension has "sidePanel" permission
-- [ ] All icons display correctly
-
-### API Check
-- [ ] API key is saved and persists
-- [ ] API calls succeed (no error messages)
-- [ ] Analysis results are detailed and relevant
-- [ ] Cost is approximately $0.03-0.08 per analysis
-
 ## ✅ Common First-Time Issues
 
 If something doesn't work:
@@ -100,24 +69,6 @@ You'll know it's working when:
 - ✓ Analysis completes in ~5-10 seconds
 - ✓ Side panel displays formatted insights
 - ✓ Export and copy functions work
-
-## 🎉 You're Ready!
-
-Once all items are checked, you're ready to:
-- Analyze Tableau dashboards
-- Prepare for demos
-- Get technical insights
-- Export and share analyses
-
----
-
-## Quick Reference
-
-**Extension Popup**: Click icon → Analyze
-**Side Panel**: Auto-opens after analysis
-**History**: Bottom of side panel
-**Export**: Click 💾 Export button
-**Copy**: Click 📋 Copy button
 
 ---
 
@@ -156,13 +107,3 @@ Once all items are checked, you're ready to:
 - **Architecture**: ARCHITECTURE.html
 - **Anthropic Docs**: https://docs.anthropic.com/
 - **API Console**: https://console.anthropic.com/
-
----
-
-**Installation Date**: _______________
-**API Key Created**: _______________
-**First Successful Analysis**: _______________
-
----
-
-Keep this checklist handy for reference or when helping others install!
